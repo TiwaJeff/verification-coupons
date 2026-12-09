@@ -1,0 +1,20 @@
+<div class="page-shell">
+  <app-header
+    [brands]="referentielService.typesRecharge()"
+    [selectedBrandId]="selectedBrandId()"
+    (brandSelected)="onBrandSelected($event)"
+  />
+
+  <main class="hero-stage">
+    <div class="backdrop-layer" aria-hidden="true"></div>
+    <div class="backdrop-grid" aria-hidden="true"></div>
+    <div class="card-container">
+      <app-recharge-form
+        [selectedBrandId]="selectedBrandId()"
+        (brandIdChange)="onBrandSelected($event)"
+      />
+    </div>
+  </main>
+
+  <app-footer />
+</div>

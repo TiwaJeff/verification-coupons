@@ -1,0 +1,68 @@
+<div class="form-group order-1">
+  <label class="form-label" for="typeRecharge">
+    {{ i18n.t.chooseRecharge }} <span class="required">*</span>
+  </label>
+  <div class="select-wrapper">
+    <select id="typeRecharge" class="form-control" [ngModel]="value().typeRechargeId"
+      (ngModelChange)="updateField('typeRechargeId', $event)" name="typeRechargeId" required>
+      <option [ngValue]="null">{{ i18n.t.rechargePlaceholder }}</option>
+      @for (type of typesRecharge(); track type.id) {
+      <option [ngValue]="type.id">{{ type.libelle.toUpperCase() }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="form-group order-2">
+  <label class="form-label" for="pays">
+    {{ i18n.t.countryLabel }} <span class="required">*</span>
+  </label>
+  <div class="select-wrapper country-dropdown">
+    <button id="pays" type="button" class="form-control country-trigger" (click)="toggleCountryMenu()"
+      [attr.aria-expanded]="countryMenuOpen()" aria-haspopup="listbox">
+      @if (selectedPays(); as currentPays) {
+      <span class="country-selected">
+        <app-flag-icon [code]="currentPays.code" size="sm" />
+        <span>{{ currentPays.nom }}</span>
+      </span>
+      } @else {
+      <span class="country-placeholder">{{ i18n.t.countryPlaceholder }}</span>
+      }
+    </button>
+
+    @if (countryMenuOpen()) {
+    <ul class="country-menu" role="listbox" [attr.aria-label]="i18n.t.countryLabel">
+      <li role="option" [attr.aria-selected]="value().paysId === null">
+        <button type="button" class="country-option country-option-placeholder"
+          [class.selected]="value().paysId === null" (click)="selectCountry(null)">
+          {{ i18n.t.countryPlaceholder }}
+        </button>
+      </li>
+      @for (pays of paysList(); track pays.id) {
+      <li role="option" [attr.aria-selected]="value().paysId === pays.id">
+        <button type="button" class="country-option" [class.selected]="value().paysId === pays.id"
+          (click)="selectCountry(pays.id)">
+          <app-flag-icon [code]="pays.code" size="sm" />
+          <span>{{ pays.nom }}</span>
+        </button>
+      </li>
+      }
+    </ul>
+    }
+  </div>
+</div>
+
+<div class="form-group order-4">
+  <label class="form-label" for="devise">
+    {{ i18n.t.currencyLabel }} <span class="required">*</span>
+  </label>
+  <div class="select-wrapper">
+    <select id="devise" class="form-control" [ngModel]="value().deviseId"
+      (ngModelChange)="updateField('deviseId', $event)" name="deviseId" required>
+      <option [ngValue]="null">{{ i18n.t.currencyPlaceholder }}</option>
+      @for (devise of devises(); track devise.id) {
+      <option [ngValue]="devise.id">{{ getCurrencyLabel(devise) }}</option>
+      }
+    </select>
+  </div>
+</div>

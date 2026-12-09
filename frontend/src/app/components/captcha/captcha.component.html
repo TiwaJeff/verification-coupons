@@ -1,0 +1,48 @@
+<div class="captcha-box" (click)="toggle()">
+  <div class="captcha-left">
+    <button
+      type="button"
+      class="captcha-checkbox"
+      [class.checked]="verified()"
+      [attr.aria-checked]="verified()"
+      role="checkbox"
+      (click)="onCheckboxClick($event)"
+    >
+      @if (verified()) {
+        <svg viewBox="0 0 24 24" class="check-icon" aria-hidden="true">
+          <path
+            d="M5 13l4 4L19 7"
+            fill="none"
+            stroke="#198754"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      }
+    </button>
+    <span class="captcha-text">{{ i18n.t.captchaLabel }}</span>
+  </div>
+
+  <div class="captcha-brand" aria-hidden="true">
+    <svg viewBox="0 0 64 64" class="recaptcha-logo">
+      <!-- Top-left light blue clockwise arrow -->
+      <path
+        d="M 11.5 32 A 20.5 20.5 0 0 1 19.7 15.6 L 15.2 11.1 L 32 11.1 L 32 27.9 L 27.5 23.4 A 10 10 0 0 0 22 32 Z"
+        fill="#3b82f6"
+      />
+      <!-- Top-right deep blue clockwise arrow (90 deg rotation) -->
+      <path
+        d="M 11.5 32 A 20.5 20.5 0 0 1 19.7 15.6 L 15.2 11.1 L 32 11.1 L 32 27.9 L 27.5 23.4 A 10 10 0 0 0 22 32 Z"
+        fill="#17369a"
+        transform="rotate(90 32 32)"
+      />
+      <!-- Bottom gray arrow curving from ~4 o'clock around bottom up to 9 o'clock -->
+      <path
+        d="M 48.2 44.5 A 20.5 20.5 0 0 1 15.6 44.3 L 11.1 48.8 L 11.1 32 L 27.9 32 L 23.4 36.5 A 10 10 0 0 0 39.9 38.1 Z"
+        fill="#a3a3a3"
+      />
+    </svg>
+    <span class="recaptcha-label">{{ i18n.t.captchaBadge }}</span>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+<div class="card" [class.card-confirmation]="awaitingSupplier() || resultat()">
+  @if (awaitingSupplier()) {
+  <div class="thank-you-view" role="status" aria-live="polite">
+    <div class="thank-you-banner">
+      <div class="thank-you-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="thank-you-svg">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" fill="#77c043" />
+          <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="thank-you-title">{{ i18n.t.pendingTitle }}</div>
+    </div>
+
+    <div class="thank-you-body">
+      <p>{{ i18n.t.pendingMessage }}</p>
+      <p>{{ i18n.t.pendingSubMessage }}</p>
+    </div>
+
+    <button type="button" class="btn-back-home" (click)="onBackToHome()">
+      {{ i18n.t.backHomeBtn }}
+    </button>
+  </div>
+  } @else if (resultat(); as res) {
+  <div class="thank-you-view" role="status">
+    @if (res.valide) {
+    <div class="thank-you-banner">
+      <div class="thank-you-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="thank-you-svg">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" fill="#77c043" />
+          <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="thank-you-title">{{ i18n.t.confirmedTitle }}</div>
+    </div>
+
+    <div class="thank-you-body">
+      <p>{{ res.message }}</p>
+    </div>
+    } @else {
+    <div class="alert alert-error" role="alert">
+      {{ res.message }}
+    </div>
+    }
+
+    <button type="button" class="btn-back-home" (click)="onBackToHome()">
+      {{ i18n.t.backHomeBtn }}
+    </button>
+  </div>
+  } @else {
+  <h1 class="card-title">{{ i18n.t.formTitle }}</h1>
+  <p class="card-subtitle">{{ i18n.t.formSubtitle }}</p>
+
+  <form class="form-stack" (ngSubmit)="onSubmit()" novalidate>
+    <app-choix [typesRecharge]="referentielService.typesRecharge()" [paysList]="referentielService.paysList()"
+      [devises]="referentielService.devises()" [value]="choix()" (valueChange)="onChoixChange($event)" />
+
+    <app-codes [(value)]="codes" [masked]="encrypted()" />
+
+    <div class="form-group order-6">
+      <label class="form-label" for="email">
+        {{ i18n.t.emailLabel }} <span class="required">*</span>
+      </label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" class="form-control"
+        [class.input-invalid]="emailInvalid()" [attr.aria-invalid]="emailInvalid()"
+        [placeholder]="i18n.t.emailPlaceholder" [ngModel]="email()" (ngModelChange)="onEmailChange($event)"
+        (blur)="onEmailBlur()" name="email" required />
+      @if (emailInvalid()) {
+      <span class="field-error" role="alert">{{ i18n.t.invalidEmailError }}</span>
+      }
+    </div>
+
+    <div class="encrypt-row order-7">
+      <button type="button" class="btn-encrypt" [class.active]="encrypted()" (click)="toggleEncrypt()">
+        {{ encrypted() ? i18n.t.encryptedBtn : i18n.t.encryptBtn }}
+      </button>
+    </div>
+
+    <div class="order-8">
+      <app-captcha [(verified)]="captchaVerified" (tokenChange)="captchaToken.set($event)" />
+    </div>
+
+    @if (displayedError(); as error) {
+    <div class="alert alert-error order-9" role="alert">
+      {{ error }}
+    </div>
+    }
+
+    <button type="submit" class="btn-submit order-10"
+      [disabled]="submitting() || awaitingSupplier() || referentielService.loading()">
+      {{ submitting() || awaitingSupplier() ? i18n.t.verifyingBtn : i18n.t.verifyBtn }}
+    </button>
+  </form>
+  }
+</div>

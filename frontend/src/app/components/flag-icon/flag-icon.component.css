@@ -1,0 +1,31 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flag-svg {
+  display: block;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.flag-sm {
+  width: 18px;
+  height: 13px;
+}
+
+.flag-md {
+  width: 22px;
+  height: 16px;
+}
+
+.flag-fallback {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #e5e7eb;
+  color: #374151;
+}

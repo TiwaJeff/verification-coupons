@@ -1,0 +1,304 @@
+.site-header {
+  background: var(--color-surface-dark);
+  padding: 12px 14px 18px;
+  text-align: center;
+  color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.lang-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #232327;
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: #f4f4f5;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-pill:hover {
+  border-color: #71717a;
+  background: #2c2c31;
+}
+
+.lang-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid #d4d4d8;
+  border-bottom: 1.8px solid #d4d4d8;
+  transform: translateY(-1px) rotate(45deg);
+  margin-left: 2px;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 168px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #1c1c20;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  z-index: 30;
+}
+
+.lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f4f5;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lang-option:hover,
+.lang-option.active {
+  background: #2e2e35;
+}
+
+.header-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+}
+
+.brands-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.brand-badge {
+  height: 40px;
+  min-width: 68px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brand-badge:hover {
+  transform: translateY(-1px);
+}
+
+.brand-badge.selected {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
+}
+
+.badge-white {
+  background: var(--color-white);
+  color: #111827;
+}
+
+.badge-neosurf {
+  background: linear-gradient(135deg, #f64273 0%, #e12163 100%);
+  color: var(--color-white);
+}
+
+.badge-paysafe {
+  background: linear-gradient(135deg, #0049be 0%, #003194 100%);
+  color: var(--color-white);
+}
+
+.badge-pcs {
+  background: #000000;
+  border-color: #27272a;
+}
+
+.badge-steam {
+  background: transparent;
+  padding: 0;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.badge-apple {
+  background: var(--color-white);
+  color: #000000;
+  min-width: 82px;
+}
+
+.badge-default {
+  background: #27272a;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+.logo-default {
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logo-amazon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+}
+
+.amazon-text {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.03em;
+}
+
+.amazon-smile {
+  width: 38px;
+  height: 9px;
+}
+
+.logo-gplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gplay-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.gplay-text {
+  font-size: 0.45rem;
+  font-weight: 600;
+  color: #5f6368;
+  white-space: nowrap;
+}
+
+.logo-neosurf {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-paysafe {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.paysafe-icon {
+  width: 12px;
+  height: 9px;
+  flex-shrink: 0;
+}
+
+.logo-pcs-svg {
+  width: 46px;
+  height: 15px;
+  display: block;
+}
+
+.logo-transcash {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 24px;
+}
+
+.transcash-swoosh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tc-text {
+  position: relative;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-left: 4px;
+}
+
+.tc-trans {
+  color: #1f2937;
+}
+
+.tc-cash {
+  color: #d91c24;
+}
+
+.logo-steam {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+}
+
+.steam-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.logo-apple {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.apple-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.apple-text {
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}

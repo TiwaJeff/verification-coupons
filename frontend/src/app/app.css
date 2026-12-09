@@ -1,0 +1,50 @@
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-dark);
+}
+
+.hero-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 42px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #071318 0%, #0b2229 45%, #0f172a 100%);
+}
+
+.backdrop-layer {
+  position: absolute;
+  inset: -40px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(34, 197, 94, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(20, 184, 166, 0.24), transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.18), transparent 52%),
+    radial-gradient(circle at 75% 85%, rgba(56, 189, 248, 0.14), transparent 45%);
+  filter: blur(28px);
+  transform: scale(1.06);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backdrop-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 20%, transparent 80%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+}

@@ -1,0 +1,133 @@
+@if (shape(); as flag) {
+<svg viewBox="0 0 24 18" class="flag-svg" [class.flag-sm]="size() === 'sm'" [class.flag-md]="size() === 'md'"
+  aria-hidden="true">
+  @switch (flag.kind) {
+  @case ('vertical') {
+  <rect x="0" y="0" width="8" height="18" [attr.fill]="flag.colors[0]" />
+  <rect x="8" y="0" width="8" height="18" [attr.fill]="flag.colors[1]" />
+  <rect x="16" y="0" width="8" height="18" [attr.fill]="flag.colors[2]" />
+  }
+  @case ('horizontal') {
+  @for (color of flag.colors; track $index) {
+  <rect x="0" [attr.y]="$index * bandHeight(flag.colors.length)" width="24"
+    [attr.height]="bandHeight(flag.colors.length) + 0.2" [attr.fill]="color" />
+  }
+  @if (flag.emblem) {
+  <rect x="5" y="6.2" width="3.4" height="5.2" rx="1" [attr.fill]="flag.emblem" />
+  }
+  }
+  @case ('nordic') {
+  <rect x="0" y="0" width="24" height="18" [attr.fill]="flag.bg" />
+  <rect x="7" y="0" width="3.5" height="18" [attr.fill]="flag.cross" />
+  <rect x="0" y="7.25" width="24" height="3.5" [attr.fill]="flag.cross" />
+  @if (flag.innerCross) {
+  <rect x="7.8" y="0" width="1.9" height="18" [attr.fill]="flag.innerCross" />
+  <rect x="0" y="8.05" width="24" height="1.9" [attr.fill]="flag.innerCross" />
+  }
+  }
+  @case ('swiss') {
+  <rect x="0" y="0" width="24" height="18" fill="#DA291C" />
+  <rect x="10.2" y="4" width="3.6" height="10" fill="#FFFFFF" />
+  <rect x="7" y="7.2" width="10" height="3.6" fill="#FFFFFF" />
+  }
+  @case ('uk') {
+  <rect x="0" y="0" width="24" height="18" fill="#012169" />
+  <path d="M0,0 L24,18 M24,0 L0,18" stroke="#FFFFFF" stroke-width="3.6" />
+  <path d="M0,0 L24,18 M24,0 L0,18" stroke="#C8102E" stroke-width="1.8" />
+  <rect x="9.5" y="0" width="5" height="18" fill="#FFFFFF" />
+  <rect x="0" y="6.5" width="24" height="5" fill="#FFFFFF" />
+  <rect x="10.5" y="0" width="3" height="18" fill="#C8102E" />
+  <rect x="0" y="7.5" width="24" height="3" fill="#C8102E" />
+  }
+  @case ('czech') {
+  <rect x="0" y="0" width="24" height="9" fill="#FFFFFF" />
+  <rect x="0" y="9" width="24" height="9" fill="#D7141A" />
+  <polygon points="0,0 12,9 0,18" fill="#11457E" />
+  }
+  @case ('greece') {
+  @for (idx of [0, 1, 2, 3, 4, 5, 6, 7, 8]; track idx) {
+  <rect x="0" [attr.y]="idx * 2" width="24" height="2.1" [attr.fill]="idx % 2 === 0 ? '#0D5EAF' : '#FFFFFF'" />
+  }
+  <rect x="0" y="0" width="10" height="10" fill="#0D5EAF" />
+  <rect x="4" y="0" width="2" height="10" fill="#FFFFFF" />
+  <rect x="0" y="4" width="10" height="2" fill="#FFFFFF" />
+  }
+  @case ('portugal') {
+  <rect x="0" y="0" width="9.5" height="18" fill="#006600" />
+  <rect x="9.5" y="0" width="14.5" height="18" fill="#FF0000" />
+  <circle cx="9.5" cy="9" r="3.4" fill="#FFCC00" />
+  <rect x="8.1" y="7.5" width="2.8" height="3" rx="0.6" fill="#FFFFFF" stroke="#003399" stroke-width="0.6" />
+  }
+  @case ('cyprus') {
+  <rect x="0" y="0" width="24" height="18" fill="#FFFFFF" />
+  <path d="M8,9 C10,7 14,7 16,6 L15,9.5 C13,10.5 10,11 8,9 Z" fill="#D47600" />
+  <path d="M8.5,12.5 Q12,14.5 15.5,12.5" fill="none" stroke="#4E5B31" stroke-width="1.2" stroke-linecap="round" />
+  }
+  @case ('malta') {
+  <rect x="0" y="0" width="12" height="18" fill="#FFFFFF" />
+  <rect x="12" y="0" width="12" height="18" fill="#CF142B" />
+  <path d="M3,2.5 h2 v1.5 h1.5 v2 h-1.5 v1.5 h-2 v-1.5 h-1.5 v-2 h1.5 z" fill="#B0B0B0" />
+  }
+  @case ('china') {
+  <rect x="0" y="0" width="24" height="18" fill="#DE2910" />
+  <polygon points="4.5,2.5 5.2,4.5 7.2,4.5 5.6,5.7 6.2,7.7 4.5,6.5 2.8,7.7 3.4,5.7 1.8,4.5 3.8,4.5" fill="#FFDE00" />
+  <circle cx="9" cy="2.6" r="0.8" fill="#FFDE00" />
+  <circle cx="10.4" cy="4.4" r="0.8" fill="#FFDE00" />
+  <circle cx="10.4" cy="6.6" r="0.8" fill="#FFDE00" />
+  <circle cx="9" cy="8.4" r="0.8" fill="#FFDE00" />
+  }
+  @case ('india') {
+  <rect x="0" y="0" width="24" height="6" fill="#FF9933" />
+  <rect x="0" y="6" width="24" height="6" fill="#FFFFFF" />
+  <rect x="0" y="12" width="24" height="6" fill="#138808" />
+  <circle cx="12" cy="9" r="2.3" fill="none" stroke="#000080" stroke-width="0.9" />
+  <circle cx="12" cy="9" r="0.7" fill="#000080" />
+  }
+  @case ('saudi') {
+  <rect x="0" y="0" width="24" height="18" fill="#006C35" />
+  <rect x="6" y="6" width="12" height="2" rx="1" fill="#FFFFFF" />
+  <rect x="6" y="11" width="12" height="1.5" rx="0.75" fill="#FFFFFF" />
+  }
+  @case ('japan') {
+  <rect x="0" y="0" width="24" height="18" fill="#FFFFFF" />
+  <circle cx="12" cy="9" r="4.6" fill="#BC002D" />
+  }
+  @case ('korea') {
+  <rect x="0" y="0" width="24" height="18" fill="#FFFFFF" />
+  <circle cx="12" cy="9" r="4" fill="#CD2E3A" />
+  <path d="M8,9 A4,4 0 0,0 16,9 A2,2 0 0,1 12,9 A2,2 0 0,0 8,9 Z" fill="#0047A0" />
+  }
+  @case ('turkey') {
+  <rect x="0" y="0" width="24" height="18" fill="#E30A17" />
+  <circle cx="9.8" cy="9" r="4.2" fill="#FFFFFF" />
+  <circle cx="11" cy="9" r="3.4" fill="#E30A17" />
+  <polygon points="15.5,7 16.1,8.6 17.8,8.6 16.4,9.6 16.9,11.2 15.5,10.2 14.1,11.2 14.6,9.6 13.2,8.6 14.9,8.6"
+    fill="#FFFFFF" />
+  }
+  @case ('usa') {
+  @for (idx of [0, 1, 2, 3, 4, 5, 6, 7, 8]; track idx) {
+  <rect x="0" [attr.y]="idx * 2" width="24" height="2.1" [attr.fill]="idx % 2 === 0 ? '#B22234' : '#FFFFFF'" />
+  }
+  <rect x="0" y="0" width="11" height="10" fill="#3C3B6E" />
+  <circle cx="3" cy="2.5" r="0.7" fill="#FFFFFF" />
+  <circle cx="6" cy="2.5" r="0.7" fill="#FFFFFF" />
+  <circle cx="9" cy="2.5" r="0.7" fill="#FFFFFF" />
+  <circle cx="4.5" cy="5" r="0.7" fill="#FFFFFF" />
+  <circle cx="7.5" cy="5" r="0.7" fill="#FFFFFF" />
+  <circle cx="3" cy="7.5" r="0.7" fill="#FFFFFF" />
+  <circle cx="6" cy="7.5" r="0.7" fill="#FFFFFF" />
+  <circle cx="9" cy="7.5" r="0.7" fill="#FFFFFF" />
+  }
+  @case ('canada') {
+  <rect x="0" y="0" width="6.5" height="18" fill="#FF0000" />
+  <rect x="6.5" y="0" width="11" height="18" fill="#FFFFFF" />
+  <rect x="17.5" y="0" width="6.5" height="18" fill="#FF0000" />
+  <polygon points="12,3.5 13,6.5 15.5,6 14,8.5 15.5,10 12.6,10 12.6,14 11.4,14 11.4,10 8.5,10 10,8.5 8.5,6 11,6.5"
+    fill="#FF0000" />
+  }
+
+  }
+</svg>
+} @else {
+<span class="flag-fallback">{{ normalizedCode() }}</span>
+}

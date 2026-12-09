@@ -1,0 +1,17 @@
+:host {
+  display: contents;
+}
+
+.order-3 {
+  order: 3;
+}
+
+.order-5 {
+  order: 5;
+}
+
+.codes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
