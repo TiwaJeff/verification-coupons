@@ -1,0 +1,6 @@
+.env
+target
+.git
+*.sql
+coupons_db.sql
+target/
