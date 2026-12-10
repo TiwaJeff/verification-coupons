@@ -5,3 +5,8 @@ data/
 .idea/
 *.iml
 .vscode/
+
+TiDB password.txt
+*password*.txt
+.env
+coupons_db.sql
